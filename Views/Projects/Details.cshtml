@@ -1,0 +1,47 @@
+@model Zadanie.Models.Project
+
+@{
+    ViewData["Title"] = "Detail projektu";
+}
+
+<div class="mb-4">
+    <h2>Detail projektu</h2>
+</div>
+
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">@Model.Name</h4>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">ID:</dt>
+            <dd class="col-sm-9">@Model.Id</dd>
+
+            <dt class="col-sm-3">Názov:</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+
+            <dt class="col-sm-3">Popis:</dt>
+            <dd class="col-sm-9">@(Model.Description ?? "-")</dd>
+
+            <dt class="col-sm-3">Dátum začiatku:</dt>
+            <dd class="col-sm-9">@(Model.StartDate?.ToString("dd.MM.yyyy") ?? "-")</dd>
+
+            <dt class="col-sm-3">Dátum ukončenia:</dt>
+            <dd class="col-sm-9">@(Model.EndDate?.ToString("dd.MM.yyyy") ?? "-")</dd>
+
+            <dt class="col-sm-3">Vytvorené:</dt>
+            <dd class="col-sm-9">@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm:ss")</dd>
+        </dl>
+    </div>
+    <div class="card-footer">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            <i class="bi bi-pencil"></i> Upraviť
+        </a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+            <i class="bi bi-trash"></i> Zmazať
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Späť na zoznam
+        </a>
+    </div>
+</div>

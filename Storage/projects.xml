@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Projects>
+  <Project>
+    <Id>1</Id>
+    <Name>Webová aplikácia pre správu projektov</Name>
+    <Description>ASP.NET MVC aplikácia s trojvrstvovou architektúrou</Description>
+    <StartDate>2026-01-15</StartDate>
+    <EndDate>2026-02-28</EndDate>
+    <CreatedAt>2026-01-15T10:30:00</CreatedAt>
+  </Project>
+  <Project>
+    <Id>2</Id>
+    <Name>Mobilná aplikácia</Name>
+    <Description>Aplikácia pre iOS a Android</Description>
+    <StartDate>2026-02-01</StartDate>
+    <EndDate>2026-05-05</EndDate>
+    <CreatedAt>2026-01-20T14:15:00</CreatedAt>
+  </Project>
+  <Project>
+    <Id>3</Id>
+    <Name>Dalsi test</Name>
+    <Description>test</Description>
+    <StartDate>2026-01-22</StartDate>
+    <EndDate>2026-01-25</EndDate>
+    <CreatedAt>2026-01-22T23:54:53</CreatedAt>
+  </Project>
+  <Project>
+    <Id>4</Id>
+    <Name>Treti test</Name>
+    <Description>funguje?</Description>
+    <StartDate></StartDate>
+    <EndDate></EndDate>
+    <CreatedAt>2026-01-23T00:07:12</CreatedAt>
+  </Project>
+  <Project>
+    <Id>5</Id>
+    <Name>Siesty test</Name>
+    <Description>test</Description>
+    <StartDate></StartDate>
+    <EndDate></EndDate>
+    <CreatedAt>2026-01-23T01:48:36</CreatedAt>
+  </Project>
+</Projects>

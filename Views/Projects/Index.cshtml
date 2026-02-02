@@ -1,0 +1,75 @@
+@model List<Zadanie.Models.Project>
+
+@{
+    ViewData["Title"] = "Projekty";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Zoznam projektov</h2>
+    <a asp-action="Create" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Nový projekt
+    </a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> Zatiaľ nemáte žiadne projekty. <a asp-action="Create">Vytvorte prvý projekt</a>.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Názov</th>
+                    <th>Dátum začiatku</th>
+                    <th>Dátum ukončenia</th>
+                    <th>Vytvorené</th>
+                    <th class="text-end">Akcie</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var project in Model)
+                {
+                    <tr>
+                        <td>@project.Id</td>
+                        <td><strong>@project.Name</strong></td>
+                        <td>@(project.StartDate?.ToString("dd.MM.yyyy") ?? "-")</td>
+                        <td>@(project.EndDate?.ToString("dd.MM.yyyy") ?? "-")</td>
+                        <td>@project.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@project.Id" class="btn btn-sm btn-info" title="Detail">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@project.Id" class="btn btn-sm btn-warning" title="Upraviť">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@project.Id" class="btn btn-sm btn-danger" title="Zmazať">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

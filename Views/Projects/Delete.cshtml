@@ -1,0 +1,55 @@
+@model Zadanie.Models.Project
+
+@{
+    ViewData["Title"] = "Zmazať projekt";
+}
+
+<div class="mb-4">
+    <h2>Zmazať projekt</h2>
+</div>
+
+<div class="alert alert-danger">
+    <h4 class="alert-heading"><i class="bi bi-exclamation-triangle"></i> Pozor!</h4>
+    <p>Naozaj chcete zmazať tento projekt? Túto akciu nie je možné vrátiť späť.</p>
+</div>
+
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <h4 class="mb-0">@Model.Name</h4>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">ID:</dt>
+            <dd class="col-sm-9">@Model.Id</dd>
+
+            <dt class="col-sm-3">Názov:</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+
+            <dt class="col-sm-3">Popis:</dt>
+            <dd class="col-sm-9">@(Model.Description ?? "-")</dd>
+
+            <dt class="col-sm-3">Dátum začiatku:</dt>
+            <dd class="col-sm-9">@(Model.StartDate?.ToString("dd.MM.yyyy") ?? "-")</dd>
+
+            <dt class="col-sm-3">Dátum ukončenia:</dt>
+            <dd class="col-sm-9">@(Model.EndDate?.ToString("dd.MM.yyyy") ?? "-")</dd>
+
+            <dt class="col-sm-3">Vytvorené:</dt>
+            <dd class="col-sm-9">@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm:ss")</dd>
+        </dl>
+    </div>
+    <div class="card-footer">
+        @using (Html.BeginForm("Delete", "Projects", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.Id)
+
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash"></i> Áno, zmazať projekt
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-x-circle"></i> Nie, zrušiť
+            </a>
+        }
+    </div>
+</div>
